@@ -24,11 +24,14 @@ from pydantic import BaseModel, Field
 
 try:
     _, project_id = google.auth.default()
+    os.environ["GOOGLE_GENAI_USE_VERTEXAI"] = "True"
 except DefaultCredentialsError:
     project_id = "mock-project"
+    if "GOOGLE_GENAI_USE_VERTEXAI" in os.environ:
+        del os.environ["GOOGLE_GENAI_USE_VERTEXAI"]
+
 os.environ["GOOGLE_CLOUD_PROJECT"] = project_id
 os.environ["GOOGLE_CLOUD_LOCATION"] = "global"
-os.environ["GOOGLE_GENAI_USE_VERTEXAI"] = "True"
 
 
 # In-memory store for discount codes
