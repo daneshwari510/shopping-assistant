@@ -1,0 +1,9 @@
+{
+  "PreToolUse": [
+    {
+      "TargetTools": ["run_command"],
+      "Command": "python3 .agents/scripts/validate_tool_call.py",
+      "TimeoutMs": 10000
+    }
+  ]
+}

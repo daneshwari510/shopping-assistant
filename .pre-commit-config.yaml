@@ -1,0 +1,19 @@
+repos:
+  - repo: local
+    hooks:
+      - id: trailing-whitespace
+        name: Trim Trailing Whitespace
+        entry: uv run trailing-whitespace-fixer
+        language: system
+        types: [text]
+      - id: end-of-file-fixer
+        name: Fix End of Files
+        entry: uv run end-of-file-fixer
+        language: system
+        types: [text]
+      - id: semgrep
+        name: Semgrep Custom Security Rules
+        entry: uv run semgrep --config .semgrep/rules.yaml --error
+        language: system
+        types: [python]
+        pass_filenames: true
